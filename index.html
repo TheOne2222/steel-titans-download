@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEEL TITANS — Exclusive Download</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#02020a;--bg2:#060610;--bg3:#0c0c1e;--bg4:#121228;
+  --border:#1a1a3a;--border2:#2a2a4a;
+  --text:#e8e8ff;--text2:#7070a0;--text3:#404060;
+  --gold:#ffaa00;--goldbg:rgba(255,170,0,0.08);--goldborder:rgba(255,170,0,0.3);
+  --auto:#00d4ff;--autobg:rgba(0,212,255,0.08);--autoborder:rgba(0,212,255,0.25);
+  --dece:#ff3300;--decebg:rgba(255,51,0,0.08);--deceborder:rgba(255,51,0,0.3);
+  --green:#00ff88;--greenbg:rgba(0,255,136,0.08);--greenborder:rgba(0,255,136,0.3);
+  --red:#ff4444;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Rajdhani',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2rem 1rem;
+  overflow-x:hidden;
+}
+
+/* scanline overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.12) 2px,rgba(0,0,0,.12) 4px);
+  opacity:.5;
+}
+
+/* animated background grid */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{from{background-position:0 0;}to{background-position:60px 60px;}}
+
+.page{
+  position:relative;z-index:1;
+  width:100%;max-width:540px;
+  display:flex;flex-direction:column;gap:0;
+}
+
+/* ── HEADER ── */
+.hdr{
+  background:linear-gradient(180deg,#000008 0%,#04040e 100%);
+  border:1px solid var(--border2);
+  border-bottom:2px solid var(--gold);
+  border-radius:18px 18px 0 0;
+  padding:2.4rem 2rem 1.8rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hdr::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--auto),var(--gold),var(--dece),transparent);
+}
+.hdr-badge{
+  display:inline-block;
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:.2em;
+  color:var(--gold);
+  border:1px solid var(--goldborder);
+  background:var(--goldbg);
+  padding:3px 12px;border-radius:3px;
+  margin-bottom:1rem;
+  text-transform:uppercase;
+}
+.hdr-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,8vw,4.2rem);
+  letter-spacing:.05em;
+  background:linear-gradient(135deg,#fff 0%,var(--gold) 50%,var(--auto) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+  margin-bottom:.4rem;
+}
+.hdr-sub{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;letter-spacing:.18em;
+  color:var(--text2);
+  text-transform:uppercase;
+  margin-bottom:1.2rem;
+}
+.hdr-divider{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto;
+}
+.hdr-accent-l{position:absolute;bottom:0;left:0;width:50%;height:2px;background:linear-gradient(90deg,var(--auto),transparent);}
+.hdr-accent-r{position:absolute;bottom:0;right:0;width:50%;height:2px;background:linear-gradient(270deg,var(--dece),transparent);}
+
+/* ── BODY CARD ── */
+.body{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-top:none;
+  border-radius:0 0 18px 18px;
+  padding:2rem;
+}
+
+/* ── EXCLUSIVE TAG ── */
+.exclusive-row{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:1.6rem;
+}
+.exclusive-line{flex:1;height:1px;background:var(--border2);}
+.exclusive-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:.16em;
+  color:var(--dece);
+  border:1px solid var(--deceborder);
+  background:var(--decebg);
+  padding:3px 10px;border-radius:3px;
+  white-space:nowrap;
+}
+
+/* ── ABOUT TEXT ── */
+.about{
+  font-size:14px;font-weight:500;
+  color:var(--text2);
+  line-height:1.7;
+  margin-bottom:1.8rem;
+  text-align:center;
+}
+.about strong{color:var(--text);font-weight:700;}
+
+/* ── ACCESS GATE ── */
+.gate{
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  padding:1.6rem;
+  margin-bottom:1.6rem;
+}
+.gate-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:.16em;
+  color:var(--auto);
+  text-transform:uppercase;
+  margin-bottom:.8rem;
+  display:flex;align-items:center;gap:8px;
+}
+.gate-label::after{content:'';flex:1;height:1px;background:var(--border2);}
+
+.code-row{display:flex;gap:8px;}
+.code-input{
+  flex:1;
+  font-family:'Share Tech Mono',monospace;
+  font-size:18px;letter-spacing:.25em;
+  text-align:center;text-transform:uppercase;
+  padding:12px 14px;
+  background:var(--bg4);
+  border:1.5px solid var(--border2);
+  border-radius:8px;
+  color:var(--text);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.code-input:focus{
+  border-color:var(--auto);
+  box-shadow:0 0 0 3px rgba(0,212,255,0.1);
+}
+.code-input.error{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(255,68,68,0.1);
+  animation:shake .35s ease;
+}
+.code-input.success{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(0,255,136,0.12);
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(5px);}
+}
+
+.unlock-btn{
+  padding:12px 22px;
+  background:linear-gradient(135deg,var(--gold),#cc8800);
+  border:none;border-radius:8px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:.12em;
+  color:#000;font-weight:700;
+  cursor:pointer;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.unlock-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,170,0,0.35);}
+.unlock-btn:active{transform:translateY(0);}
+
+.gate-hint{
+  font-size:12px;color:var(--text3);
+  margin-top:.8rem;text-align:center;
+  font-family:'Share Tech Mono',monospace;
+  letter-spacing:.06em;
+}
+.gate-error{
+  font-size:12px;color:var(--red);
+  margin-top:.7rem;text-align:center;
+  font-family:'Share Tech Mono',monospace;
+  letter-spacing:.06em;
+  display:none;
+}
+
+/* ── DOWNLOADS (hidden until unlocked) ── */
+.downloads{display:none;}
+.downloads.visible{display:block;}
+
+.unlock-banner{
+  background:var(--greenbg);
+  border:1px solid var(--greenborder);
+  border-radius:10px;
+  padding:12px 16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:.1em;
+  color:var(--green);
+  text-align:center;
+  margin-bottom:1.4rem;
+}
+.unlock-banner span{font-size:15px;margin-right:8px;}
+
+.dl-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:.16em;
+  color:var(--text2);
+  text-transform:uppercase;
+  margin-bottom:.9rem;
+  display:flex;align-items:center;gap:8px;
+}
+.dl-label::after{content:'';flex:1;height:1px;background:var(--border2);}
+
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.4rem;}
+.dl-btn{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:18px 14px;
+  border-radius:12px;
+  border:1.5px solid var(--border2);
+  background:var(--bg3);
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--text);
+  transition:all .2s;
+  position:relative;
+  overflow:hidden;
+}
+.dl-btn::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;
+}
+.dl-btn.mac::before{background:radial-gradient(circle at 50% 0%,rgba(0,212,255,0.08),transparent 70%);}
+.dl-btn.win::before{background:radial-gradient(circle at 50% 0%,rgba(0,120,255,0.08),transparent 70%);}
+.dl-btn:hover{transform:translateY(-2px);border-color:var(--border3);}
+.dl-btn.mac:hover{border-color:var(--autoborder);box-shadow:0 6px 24px rgba(0,212,255,0.12);}
+.dl-btn.win:hover{border-color:rgba(0,120,255,0.4);box-shadow:0 6px 24px rgba(0,120,255,0.12);}
+.dl-btn:hover::before{opacity:1;}
+
+.dl-icon{font-size:32px;line-height:1;}
+.dl-platform{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:.08em;
+}
+.dl-detail{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:.1em;
+  color:var(--text3);
+}
+.dl-size{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;color:var(--text3);
+  margin-top:2px;
+}
+.dl-arrow{
+  font-size:11px;color:var(--text3);
+  transition:transform .2s;
+}
+.dl-btn:hover .dl-arrow{transform:translateY(2px);}
+
+.dl-note{
+  font-size:12px;color:var(--text3);
+  text-align:center;line-height:1.6;
+  font-family:'Share Tech Mono',monospace;
+  letter-spacing:.05em;
+}
+.dl-note a{color:var(--auto);text-decoration:none;}
+.dl-note a:hover{text-decoration:underline;}
+
+/* ── FOOTER ── */
+.footer{
+  margin-top:1.6rem;
+  text-align:center;
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:.14em;
+  color:var(--text3);
+  line-height:1.8;
+}
+.footer-line{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2),transparent);
+  margin-bottom:1rem;
+}
+
+/* ── ROBOT DECO ── */
+.robot-row{
+  display:flex;justify-content:center;gap:1.2rem;
+  margin-bottom:1.2rem;
+  font-size:22px;
+  opacity:.5;
+  letter-spacing:.3rem;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr::before"></div>
+    <div class="hdr-badge">🔒 Exclusive Subscriber Access</div>
+    <div class="robot-row">🤖 ⚙️ 🤖</div>
+    <div class="hdr-title">STEEL TITANS</div>
+    <div class="hdr-sub">Seedance 2.0 · Cinematic Prompt Generator</div>
+    <div class="hdr-divider"></div>
+    <div class="hdr-accent-l"></div>
+    <div class="hdr-accent-r"></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <div class="exclusive-row">
+      <div class="exclusive-line"></div>
+      <div class="exclusive-tag">⚡ Subscriber Exclusive</div>
+      <div class="exclusive-line"></div>
+    </div>
+
+    <div class="about">
+      <strong>Steel Titans</strong> is a cinematic prompt generator built exclusively
+      for subscribers. Generate battle-ready Seedance&nbsp;2.0 prompts —
+      <strong>489 scene presets, 25 hero &amp; 25 enemy robots, 15 categories</strong> —
+      all in a native desktop app.
+    </div>
+
+    <!-- ACCESS GATE -->
+    <div class="gate" id="gate">
+      <div class="gate-label">🔐 Enter subscriber access code</div>
+      <div class="code-row">
+        <input
+          class="code-input"
+          id="codeInput"
+          type="text"
+          maxlength="20"
+          placeholder="ACCESS CODE"
+          autocomplete="off"
+          spellcheck="false"
+          onkeydown="if(event.key==='Enter') checkCode()"
+        />
+        <button class="unlock-btn" onclick="checkCode()">UNLOCK</button>
+      </div>
+      <div class="gate-hint">Code shared exclusively with subscribers</div>
+      <div class="gate-error" id="gateError">✕ &nbsp;Invalid code — check with your host</div>
+    </div>
+
+    <!-- DOWNLOADS (locked until code entered) -->
+    <div class="downloads" id="downloads">
+      <div class="unlock-banner"><span>✓</span> ACCESS GRANTED — DOWNLOADS UNLOCKED</div>
+
+      <div class="dl-label">⬇ Choose your platform</div>
+      <div class="dl-grid">
+        <a class="dl-btn mac" id="macLink" href="https://github.com/TheOne2222/steel-titans-download/releases/download/v1.0.0/Steel-Titans-1.0.0-Mac.dmg" download>
+          <div class="dl-icon">🍎</div>
+          <div class="dl-platform">macOS</div>
+          <div class="dl-detail">.DMG · Apple Silicon + Intel</div>
+          <div class="dl-size">~94 MB</div>
+          <div class="dl-arrow">↓</div>
+        </a>
+        <a class="dl-btn win" id="winLink" href="https://github.com/TheOne2222/steel-titans-download/releases/download/v1.0.0/Steel-Titans-Setup-1.0.0-Windows.exe" download>
+          <div class="dl-icon">🪟</div>
+          <div class="dl-platform">Windows</div>
+          <div class="dl-detail">.EXE · Installer</div>
+          <div class="dl-size">~75 MB</div>
+          <div class="dl-arrow">↓</div>
+        </a>
+      </div>
+
+      <div class="dl-note">
+        First launch: Mac → right-click → Open to bypass Gatekeeper<br>
+        Windows → click <strong>More info → Run anyway</strong> if SmartScreen appears
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <div class="footer">
+    <div class="footer-line"></div>
+    STEEL TITANS · SUBSCRIBER EXCLUSIVE · NOT FOR REDISTRIBUTION<br>
+    © 2025 · All rights reserved
+  </div>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  SET YOUR SECRET CODE(S) HERE
+//  Add as many as you want — all will work
+// ─────────────────────────────────────────────
+const VALID_CODES = [
+  "STEELTITANS2025",
+  "TITANS",
+];
+
+function checkCode() {
+  const input = document.getElementById("codeInput");
+  const errorEl = document.getElementById("gateError");
+  const entered = input.value.trim().toUpperCase();
+
+  // Clear previous states
+  input.classList.remove("error", "success");
+  errorEl.style.display = "none";
+
+  if (!entered) return;
+
+  const valid = VALID_CODES.map(c => c.toUpperCase()).includes(entered);
+
+  if (valid) {
+    input.classList.add("success");
+    setTimeout(() => {
+      document.getElementById("gate").style.display = "none";
+      const dl = document.getElementById("downloads");
+      dl.classList.add("visible");
+      dl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 400);
+  } else {
+    input.classList.add("error");
+    errorEl.style.display = "block";
+    setTimeout(() => input.classList.remove("error"), 800);
+  }
+}
+</script>
+</body>
+</html>
